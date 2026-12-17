@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Britanica';
+  src: url('/fonts/britanica-extrabold-condensed.ttf') format('truetype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Montreal';
+  src: url('/fonts/ppneuemontreal-medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-y: scroll;
+  }
+
+  body {
+    @apply bg-paper text-ink;
+  }
+}
+
+@layer utilities {
+  .push-target {
+    transform: translateX(var(--push-x, 0px));
+    transition: transform 0.15s ease-out;
+    will-change: transform;
+  }
+}
